@@ -1,53 +1,26 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="utf-8">
-    <title>modeNoc</title>
-    <link href="css/modeNoc.css" rel="stylesheet">
-    <style>
-        body {
-            margin: 0;
-            padding: 0;
-        }
-
-        /* Position de l'image de la lune */
-        .lune {
-            position: absolute;
-            top: 10px;
-            right: 10px;
-            width: 50px; /* Ajuster la taille selon tes besoins */
-        }
-
-        span {
-            font-family: monospace;
-        }
-    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mode Noc</title>
+    <link rel="stylesheet" href="css/modeNoc.css">
+</head>
+<body>
+    <video id="background-video" src="video/WEEE.MP4"></video>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            var audio = document.getElementById('background-audio');
-            // On commence avec audio muet pour éviter les restrictions
-            audio.muted = true;
-            audio.play().then(() => {
-                // Une fois que l'audio a démarré, on enlève le mute
-                audio.muted = false;
-            }).catch(function(error) {
-                console.log('La lecture automatique a été bloquée:', error);
+            var video = document.getElementById('background-video');
+
+            
+            video.play();
+            video.requestFullscreen();
+
+           
+            video.addEventListener('ended', function() {
+                window.location.href = 'index.html';
             });
         });
     </script>
-</head>
-<body>
-    <a href="index.html">
-        <img src="img/webcam-toy-photo1.jpg" alt="ayoub en noir">
-    </a>
-
-    <a href="index.html">
-        <img src="img/lune.png" alt="lune" class="lune">
-    </a>
-
-    <video id="background-video" autoplay>
-        <source src="video/WEEE.mp4" type="video/mpeg">
-        Votre navigateur ne supporte pas la balise audio.
-    </video>
 </body>
 </html>

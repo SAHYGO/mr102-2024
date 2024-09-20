@@ -45,7 +45,7 @@ function correctAnswer() {
     for (let i = 0; i < 20; i++) {
         var successMessage = document.createElement('div');
         successMessage.classList.add('success');
-        successMessage.innerText = "+1000000 aura";
+        successMessage.innerText = "+1000000 ";
         successMessage.style.left = Math.random() * window.innerWidth + 'px';
         successMessage.style.animationDuration = (Math.random() * 3 + 2) + 's';
         rainContainer.appendChild(successMessage);
@@ -61,8 +61,8 @@ function correctAnswer() {
     }
 
     var images = [
-        'image/pas_vnr.png',
-        'image/stonk.png'
+        'img/pas_vnr.png',
+        'img/stonk.png'
     ];
 
     for (let i = 0; i < images.length; i++) {
